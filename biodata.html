@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bio-data | Rakshitha RN</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .lbl { display: block; font-weight: bold; margin-top: 8px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 18px; }
+    form select {
+      width: 100%; padding: 10px; margin: 6px 0 12px;
+      border: 1px solid var(--border); border-radius: 6px;
+      background: var(--bg); color: var(--text); font-size: 1rem;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 14px; }
+    .pill input { display: none; }
+    .pill span {
+      display: inline-block; padding: 7px 16px; cursor: pointer;
+      border: 1px solid var(--border); border-radius: 20px;
+      background: var(--bg); color: var(--text);
+    }
+    .pill input:checked + span { background: var(--accent); color: #fff; border-color: var(--accent); }
+    #otherNation { display: none; max-width: 260px; }
+    .btn-row { margin-top: 6px; }
+    .btn-row .btn { margin-bottom: 8px; }
+    #editBtn, #saveBtn { display: none !important; }
+    #summaryCard { display: none; }
+  </style>
+</head>
+<body>
+<header>
+  <nav>
+    <span class="logo">Rakshitha RN</span>
+    <a href="index.html">Home</a>
+    <a href="resume.html">Resume</a>
+    <a href="biodata.html" class="active">Bio-data</a>
+    <button id="themeBtn" title="Toggle dark mode">☼</button>
+  </nav>
+</header>
+
+<main>
+  <section class="card no-print">
+    <h1>Bio-data</h1>
+    <p class="muted">Fill in the form, choose the options, then click <b>Show Bio-data</b>.</p>
+  </section>
+
+  <form id="bioForm" class="no-print">
+
+    <section class="card">
+      <h2>Personal Details</h2>
+      <div class="grid">
+        <div>
+          <label class="lbl" for="fullName">Full Name</label>
+          <input type="text" id="fullName" placeholder="Your full name" value="Rakshitha RN">
+        </div>
+        <div>
+          <label class="lbl" for="dob">Date of Birth (click to open calendar)</label>
+          <input type="date" id="dob" max="2026-11-29" value="2006-05-07">
+        </div>
+        <div>
+          <label class="lbl" for="father">Father's Name</label>
+          <input type="text" id="father" placeholder="Father's name" value="Nagaraj">
+        </div>
+        <div>
+          <label class="lbl" for="mother">Mother's Name</label>
+          <input type="text" id="mother" placeholder="Mother's name" value="Yashodha">
+        </div>
+      </div>
+
+      <span class="lbl">Gender</span>
+      <div class="pills">
+        <label class="pill"><input type="radio" name="gender" id="g-male" value="Male"><span>Male</span></label>
+        <label class="pill"><input type="radio" name="gender" id="g-female" value="Female" checked="checked"><span>Female</span></label>
+        <label class="pill"><input type="radio" name="gender" id="g-other" value="Other"><span>Other</span></label>
+      </div>
+
+      <span class="lbl">Nationality</span>
+      <div class="pills">
+        <label class="pill"><input type="radio" name="nation" id="n-indian" value="Indian" checked="checked"><span>Indian</span></label>
+        <label class="pill"><input type="radio" name="nation" id="n-other" value="Other"><span>Other</span></label>
+      </div>
+      <input type="text" id="otherNation" placeholder="Type your nationality" style="display: none;" value="">
+
+      <label class="lbl" for="languages">Languages Known (type them, separated by commas)</label>
+      <input type="text" id="languages" placeholder="e.g. English, Hindi, Kannada" value="English,kannada,Hindi">
+
+      <label class="lbl" for="hobbies">Hobbies (type them, separated by commas)</label>
+      <input type="text" id="hobbies" placeholder="e.g. Coding, Reading, Cricket" value="Reading books,Travel,Trading...">
+    </section>
+
+    <section class="card">
+      <h2>Academic Details</h2>
+      <div class="grid">
+        <div>
+          <label class="lbl" for="college">College Name</label>
+          <input type="text" id="college" placeholder="Your college name" value="Rajeev institute of technology">
+        </div>
+        <div>
+          <label class="lbl" for="sem">Current Semester</label>
+          <select id="sem">
+            <option value="1">1</option><option value="2">2</option>
+            <option value="3">3</option><option value="4">4</option>
+            <option value="5" selected="selected">5</option><option value="6">6</option>
+            <option value="7">7</option><option value="8">8</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl" for="regno">Register Number</label>
+          <input type="text" id="regno" placeholder="Register number" value="4RA24CS110">
+        </div>
+        <div>
+          <label class="lbl" for="cgpa">CGPA</label>
+          <input type="text" id="cgpa" placeholder="e.g. 8.5" value="8.5">
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Contact Information</h2>
+      <div class="grid">
+        <div>
+          <label class="lbl" for="email">Email</label>
+          <input type="text" id="email" placeholder="you@example.com" value="rakshitharn7447@gmail.com">
+        </div>
+        <div>
+          <label class="lbl" for="phone">Phone</label>
+          <input type="text" id="phone" placeholder="Phone number" value="8618370613">
+        </div>
+        <div>
+          <label class="lbl" for="github">GitHub</label>
+          <input type="text" id="github" placeholder="github.com/your-username" value=" https://rakshitharn7447-dev.github.io/student-profile/">
+        </div>
+      </div>
+      <label class="lbl" for="address">Address</label>
+      <textarea id="address" rows="3" placeholder="Your address">Nittur,Salagame Hobli,Hassan taluk,Hassan district</textarea>
+    </section>
+
+    <section class="card">
+      <div class="btn-row">
+        <button type="submit" class="btn">Show Bio-data</button>
+        <button type="button" class="btn outline" id="printBio">Print / Save as PDF</button>
+        <button type="button" class="btn outline" id="saveDetails">Save my details</button>
+        <button type="button" class="btn outline" id="resetBio">Reset</button>
+      </div>
+      <p id="formMsg" class=""></p>
+    </section>
+  </form>
+
+  <section class="card" id="summaryCard" style="display: none;">
+    <h1>Bio-data</h1>
+    <div id="summary" style="margin-top:12px;"></div>
+  </section>
+</main>
+
+<footer>© 2026 Rakshitha RN | Web Technology Lab</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="script.js"></script>
+<script>
+$(document).ready(function () {
+
+  // hide the Edit / Save buttons from script.js on this page (this page has its own form)
+  // calendar cannot pick a future date
+  $("#dob").attr("max", new Date().toISOString().split("T")[0]);
+
+  function val(id) { return $.trim($("#" + id).val()); }
+
+  function picked(name) {
+    return $("input[name='" + name + "']:checked").map(function () { return $(this).val(); }).get();
+  }
+
+  function showDate(d) {
+    if (!d) return "";
+    var p = d.split("-");
+    return p[2] + "-" + p[1] + "-" + p[0];
+  }
+
+  function getAge(d) {
+    if (!d) return "";
+    var born = new Date(d), now = new Date();
+    var age = now.getFullYear() - born.getFullYear();
+    var m = now.getMonth() - born.getMonth();
+    if (m < 0 || (m === 0 && now.getDate() < born.getDate())) age--;
+    return age + " years";
+  }
+
+  function makeTable(rows) {
+    var $t = $("<table></table>");
+    $.each(rows, function (i, r) {
+      $t.append($("<tr></tr>").append($("<th></th>").text(r[0]), $("<td></td>").text(r[1] || "-")));
+    });
+    return $t;
+  }
+
+  function updateNameEverywhere() {
+    var n = val("fullName");
+    if (n !== "") {
+      $(".logo").text(n);
+      $("footer").text("\u00A9 2026 " + n + " | Web Technology Lab");
+    }
+  }
+
+  // show the textbox only when nationality "Other" is chosen
+  function toggleOther() {
+    if ($("#n-other").is(":checked")) { $("#otherNation").show(); }
+    else { $("#otherNation").hide(); }
+  }
+  $("input[name='nation']").change(toggleOther);
+  toggleOther();
+
+  $("#fullName").on("input", updateNameEverywhere);
+
+  function showSummary(scroll) {
+    var msg = $("#formMsg").removeClass("error success").text("");
+    var name = val("fullName");
+    var email = val("email");
+    if (name === "") {
+      msg.addClass("error").text("Please enter your full name.");
+      return;
+    }
+    if (email !== "" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      msg.addClass("error").text("Please enter a valid email address.");
+      return;
+    }
+
+    var nation = picked("nation")[0] || "";
+    if (nation === "Other") nation = val("otherNation") || "Other";
+
+    var personal = [
+      ["Full Name", name],
+      ["Father's Name", val("father")],
+      ["Mother's Name", val("mother")],
+      ["Date of Birth", showDate($("#dob").val())],
+      ["Age", getAge($("#dob").val())],
+      ["Gender", picked("gender")[0] || ""],
+      ["Nationality", nation],
+      ["Languages Known", val("languages")],
+      ["Hobbies", val("hobbies")]
+    ];
+    var academic = [
+      ["Course", "B.E. Computer Science and Engineering"],
+      ["College", val("college")],
+      ["Current Semester", $("#sem").val() + "th Semester"],
+      ["Register Number", val("regno")],
+      ["CGPA", val("cgpa")]
+    ];
+    var contact = [
+      ["Email", email],
+      ["Phone", val("phone")],
+      ["Address", val("address")],
+      ["GitHub", val("github")]
+    ];
+
+    $("#summary").empty()
+      .append($("<h2></h2>").text("Personal Details"), makeTable(personal))
+      .append($("<h2></h2>").css("margin-top", "18px").text("Academic Details"), makeTable(academic))
+      .append($("<h2></h2>").css("margin-top", "18px").text("Contact Information"), makeTable(contact))
+      .append($("<p></p>").css("margin-top", "18px").text("I hereby declare that the information given above is true to the best of my knowledge."))
+      .append($("<p></p>").css("margin-top", "8px").html("<b>Name:</b> ").append(document.createTextNode(name)));
+    $("#summaryCard").show();
+    updateNameEverywhere();
+    if (scroll) {
+      $("html, body").animate({ scrollTop: $("#summaryCard").offset().top - 70 }, 400);
+    }
+  }
+
+  $("#bioForm").submit(function (e) {
+    e.preventDefault();
+    showSummary(true);
+  });
+
+  $("#printBio").click(function () {
+    showSummary(false);
+    window.print();
+  });
+
+  $("#resetBio").click(function () {
+    $("#bioForm")[0].reset();
+    $("#summaryCard").hide();
+    toggleOther();
+    $("#formMsg").text("");
+  });
+
+  // if the page was saved with details, show them straight away
+  if (val("fullName") !== "") {
+    updateNameEverywhere();
+    showSummary(false);
+  }
+
+  // "Save my details" works only when the page is opened from your computer
+  if (window.location.protocol !== "file:") {
+    $("#saveDetails").hide();
+  }
+  $("#saveDetails").click(function () {
+    var $clone = $("html").clone();
+    $("#bioForm").find("input, select, textarea").each(function () {
+      var id = this.id;
+      if (!id) return;
+      var $c = $clone.find("#" + id);
+      if (this.type === "radio" || this.type === "checkbox") {
+        if (this.checked) { $c.attr("checked", "checked"); } else { $c.removeAttr("checked"); }
+      } else if (this.tagName === "SELECT") {
+        $c.find("option").removeAttr("selected");
+        $c.find("option").filter(function () { return this.value === $("#" + id).val(); }).attr("selected", "selected");
+      } else if (this.tagName === "TEXTAREA") {
+        $c.text($(this).val());
+      } else {
+        $c.attr("value", $(this).val());
+      }
+    });
+    $clone.find("#summary").empty();
+    $clone.find("#summaryCard").hide();
+    $clone.find("#formMsg").text("").removeClass("error success");
+    $clone.find("#editBtn, #saveBtn, #editStyle").remove();
+    $clone.find("body").removeClass("dark");
+    var n = val("fullName");
+    if (n !== "") { $clone.find("title").text("Bio-data | " + n); }
+    var html = "<!DOCTYPE html>\n" + $clone[0].outerHTML;
+    var blob = new Blob([html], { type: "text/html" });
+    var link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "biodata.html";
+    link.click();
+  });
+
+});
+</script>
+
+
+</body></html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expense Tracker</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:480px;margin:20px auto;padding:0 12px}
+.box{border:1px solid #ccc;border-radius:10px;padding:12px;margin:10px 0}
+input,select,button{padding:8px;margin:4px 0;width:100%;box-sizing:border-box}
+button{background:#2563eb;color:#fff;border:0;border-radius:6px;cursor:pointer}
+li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #eee}
+ul{padding:0;list-style:none}
+.income{color:green}.expense{color:red}
+</style></head><body>
+<h1>Expense Tracker</h1>
+<div class="box">
+  <h3>Balance: ₹<span id="bal">0</span></h3>
+  <p class="income">Income: ₹<span id="inc">0</span></p>
+  <p class="expense">Expense: ₹<span id="exp">0</span></p>
+</div>
+<div class="box">
+  <input id="text" placeholder="Description">
+  <input id="amt" type="number" placeholder="Amount">
+  <select id="type">
+    <option value="income">Income</option>
+    <option value="expense">Expense</option>
+  </select>
+  <button onclick="add()">Add</button>
+</div>
+<ul id="list"></ul>
+<script>
+let items = JSON.parse(localStorage.getItem("items") || "[]");
+
+function add(){
+  const t = document.getElementById("text").value.trim();
+  const a = parseFloat(document.getElementById("amt").value);
+  const type = document.getElementById("type").value;
+  if(!t || isNaN(a) || a <= 0){ alert("Enter valid details"); return; }
+  items.push({t, a, type});
+  document.getElementById("text").value = "";
+  document.getElementById("amt").value = "";
+  save();
+}
+function del(i){ items.splice(i, 1); save(); }
+function save(){ localStorage.setItem("items", JSON.stringify(items)); render(); }
+
+function render(){
+  let inc = 0, exp = 0;
+  const ul = document.getElementById("list");
+  ul.innerHTML = "";
+  items.forEach((x, i) => {
+    x.type === "income" ? inc += x.a : exp += x.a;
+    const li = document.createElement("li");
+    const s1 = document.createElement("span");
+    s1.textContent = x.t;
+    const s2 = document.createElement("span");
+    s2.className = x.type;
+    s2.textContent = (x.type === "income" ? "+" : "-") + "₹" + x.a + " ";
+    const d = document.createElement("a");
+    d.href = "#"; d.textContent = "✕";
+    d.onclick = () => { del(i); return false; };
+    s2.appendChild(d);
+    li.append(s1, s2);
+    ul.appendChild(li);
+  });
+  document.getElementById("inc").textContent = inc;
+  document.getElementById("exp").textContent = exp;
+  document.getElementById("bal").textContent = inc - exp;
+}
+render();
+</script></body></html>

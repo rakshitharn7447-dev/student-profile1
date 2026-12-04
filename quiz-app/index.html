@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web Technology Quiz</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:480px;margin:20px auto;padding:0 12px}
+.opt{display:block;width:100%;padding:10px;margin:6px 0;border:1px solid #ccc;border-radius:8px;background:#fff;cursor:pointer;text-align:left;font-size:15px}
+.correct{background:#bbf7d0}.wrong{background:#fecaca}
+#next{background:#2563eb;color:#fff;border:0;padding:10px 20px;border-radius:6px;display:none;cursor:pointer}
+</style></head><body>
+<h1>Web Technology Quiz</h1>
+<div id="quiz"></div>
+<button id="next" onclick="next()">Next</button>
+<script>
+const qs = [
+  {q:"What does HTML stand for?", o:["Hyper Text Markup Language","High Tech Modern Language","Hyper Transfer Markup Link","Home Tool Markup Language"], a:0},
+  {q:"Which tag links an external CSS file?", o:["<script>","<link>","<style src>","<css>"], a:1},
+  {q:"Which keyword declares a constant in JavaScript?", o:["var","let","const","static"], a:2},
+  {q:"Which CSS property changes text color?", o:["font-color","text-color","color","fg"], a:2},
+  {q:"Which method selects an element by its id?", o:["getElement()","getElementById()","queryId()","selectId()"], a:1}
+];
+let i = 0, score = 0;
+
+function show(){
+  const box = document.getElementById("quiz");
+  box.innerHTML = "";
+  const h = document.createElement("h3");
+  h.textContent = (i + 1) + ". " + qs[i].q;
+  box.appendChild(h);
+  qs[i].o.forEach((t, k) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.textContent = t;
+    b.onclick = () => pick(k, box);
+    box.appendChild(b);
+  });
+  document.getElementById("next").style.display = "none";
+}
+function pick(k, box){
+  const btns = box.querySelectorAll(".opt");
+  btns.forEach((b, j) => {
+    b.disabled = true;
+    if(j === qs[i].a) b.classList.add("correct");
+  });
+  if(k === qs[i].a) score++; else btns[k].classList.add("wrong");
+  document.getElementById("next").style.display = "inline-block";
+}
+function next(){
+  i++;
+  if(i < qs.length) show();
+  else{
+    document.getElementById("quiz").innerHTML = "<h2>Your Score: " + score + " / " + qs.length + "</h2>";
+    document.getElementById("next").style.display = "none";
+  }
+}
+show();
+</script></body></html>

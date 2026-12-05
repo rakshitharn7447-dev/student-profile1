@@ -109,15 +109,14 @@
 
   <section class="card">
     <h2 class="">Contact Me</h2>
-    <form id="contactForm">
+    <form action="https://formspree.io/f/xjyrvkga" method="POST">
       <label for="name">Name</label>
-      <input type="text" id="name" placeholder="Rakshitha RN">
+      <input type="text" id="name" name="name" placeholder="Rakshitha RN" required>
       <label for="email">Email</label>
-      <input type="text" id="email" placeholder="you@example.com">
+      <input type="email" id="email" name="email" placeholder="you@example.com" required>
       <label for="message">Message</label>
-      <textarea id="message" rows="4" placeholder="Your message"></textarea>
+      <textarea id="message" name="message" rows="4" placeholder="Your message" required></textarea>
       <button type="submit" class="btn">Send</button>
-      <p id="formMsg"></p>
     </form>
   </section>
 </main>
